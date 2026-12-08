@@ -2,25 +2,25 @@
 
 **Expose. Explore. Explain.**
 
-Kernel Pressure is a read-only Linux Pressure Stall Information (PSI) inspector for CPU, memory and I/O.
+Kernel Pressure is a read-only Linux Pressure Stall Information (PSI) inspector for CPU, memory, I/O and IRQ pressure where exposed.
 
 Current release: **0.0.7**
 
 Repository: <https://github.com/linspectacles/kernel-pressure>
 
 <p align="center">
-  <a href="https://github.com/brunonlinespace/brunonlinespace/blob/main/linspectacles/kernel-pressure.png">
+  <a href="https://github.com/linspectacles/linspectacles/blob/main/screenshots/applets/kernel-pressure.png">
     <img
-      src="https://raw.githubusercontent.com/brunonlinespace/brunonlinespace/main/linspectacles/kernel-pressure.png"
+      src="https://raw.githubusercontent.com/linspectacles/linspectacles/main/screenshots/applets/kernel-pressure.png"
       alt="Kernel Pressure screenshot"
       width="900"
     >
   </a>
 </p>
 
-## What Kernel Pressure is
+## Overview
 
-Kernel Pressure answers a focused question: **what CPU, memory and I/O pressure values is the running kernel reporting through PSI?**
+Kernel Pressure answers a focused question: **what CPU, memory, I/O and IRQ pressure values is the running kernel reporting through PSI?**
 
 The applet reports information available from its documented Linux sources. Data that is unavailable, restricted, or not reported by those sources remains explicitly unavailable rather than being inferred.
 
@@ -29,6 +29,7 @@ The applet reports information available from its documented Linux sources. Data
 - CPU pressure from `/proc/pressure/cpu`.
 - Memory pressure from `/proc/pressure/memory`.
 - I/O pressure from `/proc/pressure/io`.
+- IRQ pressure from `/proc/pressure/irq`, when exposed by the running kernel.
 - Preserves kernel-reported `some` / `full` scopes where exposed.
 - Shows `avg10`, `avg60`, `avg300` and cumulative `total` stalled time as reported.
 
@@ -37,18 +38,26 @@ The applet reports information available from its documented Linux sources. Data
 - `/proc/pressure/cpu`.
 - `/proc/pressure/memory`.
 - `/proc/pressure/io`.
-
-The applet uses those sources according to the acquisition paths implemented in this release. Optional tools or privileged helpers only affect the views/actions that explicitly use them; they are not treated as silent substitutes for unrelated sources.
+- `/proc/pressure/irq` (when available). Its absence is reported separately.
 
 ## Interface
 
 Kernel Pressure follows the LinSpectacles inventory + **Metadata Details** pattern where applicable: an acquired inventory remains separate from the details for the selected record, and search/filter controls operate on the data the applet has actually collected.
 
-The applet's **Options** surface provides the presentation/source/about controls implemented by this release, together with export controls where present in the source. Applet-specific actions remain explicit rather than being folded into background collection.
+**Options** provides **Appearance**, **Sources**, **Export**, and **About**.
 
 ## Read-only and scope boundaries
 
-Kernel Pressure reports PSI values without assigning arbitrary good/bad thresholds or inferring overall system health. It only reads the three procfs PSI interfaces and does not alter scheduler, memory or I/O behaviour.
+Kernel Pressure reports PSI values without assigning arbitrary good/bad thresholds or inferring overall system health. It reads the four procfs PSI interfaces where available and does not alter scheduler, memory, I/O or IRQ behaviour.
+
+## Useful keyboard shortcuts
+
+| Command | Shortcut |
+| --- | --- |
+| Show / hide Metadata Details | `F3` |
+| Toggle Horizontal / Vertical details | `Ctrl+L` |
+| Refresh inventory | `Shift+F5` |
+| Options | `Ctrl+/` |
 
 ## Running from source
 
@@ -59,16 +68,14 @@ The supplied source is directly runnable on Linux. The Python-side requirements 
 
 Create a local virtual environment if you do not already have the required Python packages in the environment you want to use:
 
+The standalone launcher imports the `linspectacles_kernel_pressure` package. If your extracted source folder has a different name (for example, `kernel-pressure-main` after downloading from GitHub), rename it to `linspectacles_kernel_pressure` first. Run the following commands from its parent directory:
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install PyQt6
 python3 linspectacles_kernel_pressure/standalone.py
 ```
-
-Linux commands, procfs/sysfs interfaces, system services, or optional helpers mentioned in **Data sources and acquisition** are applet-specific runtime inputs. Data that is unavailable, restricted, or not reported by those sources remains explicitly unavailable rather than being inferred.
-
-No RPM installation instructions are included in this README.
 
 ## LinSpectacles Hub
 
@@ -87,14 +94,14 @@ The applet source is contained in:
 ```text
 linspectacles_kernel_pressure/
 ├── __init__.py
-├── standalone.py
-├── LICENSE
 ├── applet.json
+├── LICENSE
 ├── README.md
+├── standalone.py
 └── kernel_pressure/
     ├── __init__.py
-    ├── applet.py
     ├── _support.py
+    ├── applet.py
     └── icon.png
 ```
 
@@ -102,11 +109,9 @@ linspectacles_kernel_pressure/
 
 ## Configuration
 
-Presentation and inspection preferences are persisted only through the settings mechanisms already implemented by the applet. Persisted UI state does not grant the applet permission to modify the inspected Linux subsystem.
+The applet saves Metadata Details layout and Metadata Details visibility.
 
-## Scope
-
-Kernel Pressure is intentionally specialist. Related Linux information that belongs to another LinSpectacles subsystem remains outside this applet rather than being inferred or duplicated here.
+Persisted UI state does not grant the applet permission to modify the inspected Linux subsystem.
 
 ## License
 
@@ -116,6 +121,7 @@ GNU General Public License v3.0 or later. See [`LICENSE`](LICENSE).
 
 - LinSpectacles organisation: <https://github.com/linspectacles/>
 - LinSpectacles Hub: <https://github.com/linspectacles/linspectacles-hub>
+- LinSpectacles Fedora COPR: <https://copr.fedorainfracloud.org/coprs/brunonlinespace/linspectacles/>
 - Repository: <https://github.com/linspectacles/kernel-pressure>
 - Issues: <https://github.com/linspectacles/kernel-pressure/issues>
 
